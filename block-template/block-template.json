@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block-editor/block-template.json",
+	"apiVersion": 3,
+	"name": "framework-block",
+	"title": "Framework Block",
+	"description": "A dynamic block with class-based PHP rendering for Framework Plugin",
+	"category": "widgets",
+	"keywords": [
+		"framework",
+		"dynamic",
+		"class-based"
+	],
+	"attributes": {
+		"message": {
+			"type": "string",
+			"default": "Hello from Framework Block!"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"spacing": {
+			"padding": true,
+			"margin": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "acorn-framework",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js",
+	"folderName": "src/blocks",
+	"namespace": "acorn-framework",
+	"customValues": {
+		"phpNamespace": "AcornFramework\\Blocks",
+		"baseClass": "Abstract_Block",
+		"pluginPrefix": "framework"
+	}
+}

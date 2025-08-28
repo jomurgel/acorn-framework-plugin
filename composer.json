@@ -1,0 +1,29 @@
+{
+  "name": "yourname/acorn-framework",
+  "description": "A modern WordPress plugin with Gutenberg blocks, PSR-4 autoloading, and comprehensive linting",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+      "php": ">=7.4"
+  },
+  "require-dev": {
+    "squizlabs/php_codesniffer": "^3.7",
+    "wp-coding-standards/wpcs": "^3.0",
+    "phpcsstandards/phpcsutils": "^1.0",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+  },
+  "scripts": {
+    "lint": "phpcs --standard=phpcs.xml",
+    "lint:fix": "phpcbf --standard=phpcs.xml"
+  },
+  "config": {
+      "allow-plugins": {
+          "dealerdirect/phpcodesniffer-composer-installer": true
+      }
+  },
+  "autoload": {
+      "psr-4": {
+          "AcornFramework\\": "src/"
+      }
+  }
+}

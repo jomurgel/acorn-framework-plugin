@@ -1,0 +1,30 @@
+<?php
+namespace AcornFramework\Blocks;
+
+/**
+ * {{title}} Block
+ */
+class {{pascalCasedBlockName}} extends Abstract_Block {
+
+	/**
+	 * Render the My Test Block A
+	 *
+	 * @param array    $attributes The block attributes.
+	 * @param string   $content    The block content.
+	 * @param WP_Block $block      The block instance.
+	 * @return string The block content.
+	 */
+	public function render(array $attributes = [], string $content = '', \WP_Block $block = null): string {
+		$classes = $this->get_block_classes($attributes, 'wp-block-{{namespace}}-{{slug}}');
+
+		ob_start();
+		?>
+		<div <?php echo get_block_wrapper_attributes(['class' => $classes]); ?>>
+			<p>
+				<?php esc_html_e('{{title}} – hello from a dynamic block!', '{{textdomain}}'); ?>
+			</p>
+		</div>
+		<?php
+		return ob_get_clean();
+	}
+}

@@ -1,0 +1,11 @@
+import { useBlockProps } from '@wordpress/block-editor';
+
+export default function save({ attributes }) {
+	const { message } = attributes;
+
+	return (
+		<p {...useBlockProps.save()}>
+			{message || 'Hello from {{title}}!'}
+		</p>
+	);
+}

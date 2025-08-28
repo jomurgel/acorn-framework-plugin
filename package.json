@@ -1,0 +1,52 @@
+{
+    "name": "framework-test",
+    "version": "1.0.0",
+    "description": "A modern WordPress plugin with Gutenberg blocks",
+    "main": "build/blocks.js",
+    "scripts": {
+        "build": "wp-scripts build",
+        "postbuild": "node scripts/generate-manifest.js",
+        "start": "wp-scripts start",
+        "check-engines": "wp-scripts check-engines",
+        "check-licenses": "wp-scripts check-licenses",
+        "format": "wp-scripts format",
+        "format:php": "phpcbf --standard=phpcs.xml",
+        "lint": "npm run lint:js && npm run lint:css && npm run lint:php",
+        "lint:css": "wp-scripts lint-style",
+        "lint:js": "wp-scripts lint-js",
+        "lint:js:fix": "wp-scripts lint-js --fix",
+        "lint:md:docs": "wp-scripts lint-md-docs",
+        "lint:pkg-json": "wp-scripts lint-pkg-json",
+        "lint:php": "composer run lint",
+        "lint:php:fix": "composer run lint:fix",
+        "packages-update": "wp-scripts packages-update",
+        "plugin-zip": "wp-scripts plugin-zip",
+        "test:e2e": "wp-scripts test-e2e",
+        "test:unit": "wp-scripts test-unit-js",
+        "create-block": "node scripts/create-framework-block.js",
+        "rename-plugin": "node scripts/rename-plugin.js"
+    },
+    "keywords": [
+        "wordpress",
+        "gutenberg",
+        "blocks"
+    ],
+    "author": "Your Name",
+    "license": "GPL-2.0-or-later",
+    "devDependencies": {
+        "@wordpress/eslint-plugin": "^22.13.0",
+        "@wordpress/scripts": "^27.0.0",
+        "inquirer": "^8.2.6",
+        "inquirer-autocomplete-prompt": "^2.0.1",
+        "mustache": "^4.2.0",
+        "webpack-remove-empty-scripts": "^1.1.1"
+    },
+    "dependencies": {
+        "@wordpress/block-editor": "^12.0.0",
+        "@wordpress/blocks": "^12.0.0",
+        "@wordpress/components": "^25.0.0",
+        "@wordpress/element": "^5.0.0",
+        "@wordpress/i18n": "^4.0.0",
+        "glob": "^11.0.3"
+    }
+}
